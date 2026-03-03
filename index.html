@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="mn" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ScholarX | Ultra Premium UI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap");
+
+      :root {
+        --accent: #00f3ff;
+        --glass: rgba(255, 255, 255, 0.03);
+        --border: rgba(255, 255, 255, 0.08);
+      }
+
+      body {
+        font-family: "Outfit", sans-serif;
+        background: radial-gradient(circle at 0% 0%, #0f172a 0%, #020617 100%);
+        color: #f1f5f9;
+        overflow-x: hidden;
+      }
+
+      /* Glassmorphism Effect */
+      .premium-glass {
+        background: var(--glass);
+        backdrop-filter: blur(25px) saturate(180%);
+        border: 1px solid var(--border);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      }
+
+      /* Hero Text Gradient */
+      .hero-gradient {
+        background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      /* Bento Grid Customization */
+      .scholar-card {
+        transition: all 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .scholar-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          180deg,
+          transparent 0%,
+          rgba(0, 243, 255, 0.05) 100%
+        );
+        opacity: 0;
+        transition: opacity 0.5s;
+      }
+
+      .scholar-card:hover {
+        transform: translateY(-8px) scale(1.01);
+        border-color: rgba(0, 243, 255, 0.4);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      }
+
+      .scholar-card:hover::before {
+        opacity: 1;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 5px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #1e293b;
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--accent);
+      }
+
+      /* Search Glow */
+      #mainSearch:focus {
+        box-shadow: 0 0 30px rgba(0, 243, 255, 0.1);
+        border-color: rgba(0, 243, 255, 0.3);
+      }
+    </style>
+  </head>
+  <body class="antialiased">
+    <div
+      class="fixed top-[-10%] left-[-10%] w-[50%] h-[50%] bg-cyan-500/10 blur-[120px] rounded-full -z-10"
+    ></div>
+    <div
+      class="fixed bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-purple-600/10 blur-[120px] rounded-full -z-10"
+    ></div>
+
+    <div class="flex min-h-screen">
+      <aside
+        class="hidden lg:flex flex-col w-80 premium-glass border-r border-white/5 p-10 fixed h-full z-50 rounded-r-[3rem]"
+      >
+        <div class="flex items-center gap-4 mb-20">
+          <div
+            class="w-10 h-10 bg-cyan-500 rounded-xl flex items-center justify-center shadow-[0_0_20px_rgba(6,182,212,0.5)]"
+          >
+            <i class="fas fa-bolt text-black text-lg"></i>
+          </div>
+          <h1 class="text-2xl font-black tracking-tight">
+            SCHOLAR<span class="text-cyan-400">X</span>
+          </h1>
+        </div>
+
+        <nav class="space-y-10 flex-1">
+          <div>
+            <p
+              class="text-[10px] uppercase font-bold tracking-[0.3em] text-gray-500 mb-6"
+            >
+              Discovery
+            </p>
+            <div class="space-y-4">
+              <a
+                href="#"
+                class="flex items-center gap-4 text-cyan-400 font-medium group"
+              >
+                <i class="fas fa-compass"></i> <span>Explore</span>
+              </a>
+              <a
+                href="#"
+                class="flex items-center gap-4 text-gray-400 hover:text-white transition"
+              >
+                <i class="fas fa-chart-pie"></i> <span>Analytics</span>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <p
+              class="text-[10px] uppercase font-bold tracking-[0.3em] text-gray-500 mb-6"
+            >
+              Refine
+            </p>
+            <select
+              id="typeFilter"
+              onchange="searchEngine()"
+              class="w-full bg-white/5 border border-white/10 rounded-2xl p-4 text-sm text-gray-300 outline-none focus:border-cyan-500/50 appearance-none"
+            >
+              <option value="all">All Degrees</option>
+              <option value="Bachelor">Bachelor</option>
+              <option value="Masters">Masters</option>
+              <option value="PhD">PhD</option>
+            </select>
+          </div>
+        </nav>
+
+        <div class="premium-glass p-5 rounded-[2rem] border border-white/10">
+          <div class="flex items-center gap-4 text-sm font-semibold">
+            <div
+              class="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-400 to-blue-600"
+            ></div>
+            <span>Pro Account</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="flex-1 lg:ml-80 p-8 md:p-16">
+        <header
+          class="flex flex-col lg:flex-row justify-between items-end mb-20 gap-8"
+        >
+          <div class="max-w-2xl">
+            <h2
+              class="text-5xl md:text-7xl font-bold hero-gradient mb-6 tracking-tighter"
+            >
+              Find your next <br />
+              academic <span class="text-cyan-400">edge.</span>
+            </h2>
+            <p class="text-gray-400 text-lg font-light tracking-wide">
+              The most comprehensive global scholarship database powered by AI.
+            </p>
+          </div>
+          <div class="text-right">
+            <p
+              class="text-[10px] font-bold tracking-widest text-gray-500 uppercase"
+            >
+              Current Session
+            </p>
+            <span id="currentDate" class="text-xl font-mono text-cyan-400"
+              >2026.02.26</span
+            >
+          </div>
+        </header>
+
+        <section class="mb-20">
+          <div class="relative group max-w-4xl">
+            <div
+              class="absolute -inset-1 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-[2.5rem] blur opacity-20 group-hover:opacity-40 transition duration-1000"
+            ></div>
+            <div class="relative">
+              <i
+                class="fas fa-search absolute left-8 top-1/2 -translate-y-1/2 text-cyan-400 text-xl"
+              ></i>
+              <input
+                type="text"
+                id="mainSearch"
+                onkeyup="searchEngine()"
+                placeholder="Search universities, countries, or tags..."
+                class="w-full bg-slate-900/50 border border-white/10 pl-20 pr-8 py-7 rounded-[2.5rem] focus:outline-none transition-all text-xl font-light"
+              />
+            </div>
+          </div>
+        </section>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+          <div class="premium-glass p-8 rounded-[2.5rem] border-cyan-500/10">
+            <p class="text-gray-500 text-xs font-bold uppercase mb-2">
+              Total Opportunities
+            </p>
+            <h3 class="text-4xl font-black">30+</h3>
+          </div>
+          <div class="premium-glass p-8 rounded-[2.5rem] border-purple-500/10">
+            <p class="text-gray-500 text-xs font-bold uppercase mb-2">
+              Avg. Success Rate
+            </p>
+            <h3 class="text-4xl font-black text-purple-400">74%</h3>
+          </div>
+          <div class="premium-glass p-8 rounded-[2.5rem] border-blue-500/10">
+            <p class="text-gray-500 text-xs font-bold uppercase mb-2">
+              Global Coverage
+            </p>
+            <h3 class="text-4xl font-black text-blue-400">85+</h3>
+          </div>
+        </div>
+
+        <div
+          id="scholarshipContainer"
+          class="grid grid-cols-1 xl:grid-cols-2 2xl:grid-cols-3 gap-10"
+        ></div>
+      </main>
+    </div>
+
+    <script>
+      // ... (Таны өгөгдлийн сан хэвээрээ байна)
+      const scholarships = [
+        {
+          id: 1,
+          name: "Fulbright Foreign Student",
+          host: "All US Universities",
+          location: "USA",
+          value: "$75k / Year",
+          deadline: "2026-10-01",
+          rating: 5.0,
+          tags: ["Full Fund", "PhD"],
+          image:
+            "https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=400",
+        },
+        {
+          id: 2,
+          name: "Chevening Scholarships",
+          host: "Any UK University",
+          location: "UK",
+          value: "Full Fund",
+          deadline: "2026-11-07",
+          rating: 5.0,
+          tags: ["Leadership", "Masters"],
+          image:
+            "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=400",
+        },
+        {
+          id: 3,
+          name: "MEXT Japanese Govt",
+          host: "UTokyo, Kyoto",
+          location: "Japan",
+          value: "Full Ride",
+          deadline: "2026-04-20",
+          rating: 4.9,
+          tags: ["Bachelor", "Masters"],
+          image:
+            "https://images.unsplash.com/photo-1542051841857-5f90071e7989?q=80&w=400",
+        },
+        {
+          id: 4,
+          name: "Knight-Hennessy",
+          host: "Stanford University",
+          location: "USA",
+          value: "Full Fund",
+          deadline: "2026-10-10",
+          rating: 5.0,
+          tags: ["Postgrad"],
+          image:
+            "https://images.unsplash.com/photo-1519452635265-7b1fbfd1e4e0?q=80&w=400",
+        },
+        {
+          id: 5,
+          name: "DAAD Excellence",
+          host: "German Unis",
+          location: "Germany",
+          value: "€1,200/mo",
+          deadline: "2026-05-30",
+          rating: 4.7,
+          tags: ["Masters"],
+          image:
+            "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?q=80&w=400",
+        },
+        {
+          id: 6,
+          name: "Erasmus Mundus",
+          host: "EU Network",
+          location: "Europe",
+          value: "Full Grant",
+          deadline: "2026-01-31",
+          rating: 4.9,
+          tags: ["Masters"],
+          image:
+            "https://images.unsplash.com/photo-1461280360983-bd93eaa50516?q=80&w=400",
+        },
+      ];
+
+      // 30 хүртэл дуураймал өгөгдөл нэмж байна
+      for (let i = 7; i <= 30; i++) {
+        scholarships.push({
+          ...scholarships[Math.floor(Math.random() * 6)],
+          id: i,
+          name: "International Excellence Award " + i,
+        });
+      }
+
+      function renderCards(data) {
+        const container = document.getElementById("scholarshipContainer");
+        container.innerHTML = data
+          .map(
+            (item) => `
+                <div class="scholar-card premium-glass p-8 rounded-[3rem] flex flex-col gap-6">
+                    <div class="relative">
+                        <img src="${item.image}" class="w-full h-44 object-cover rounded-[2rem] brightness-75 group-hover:brightness-100 transition duration-500" alt="campus">
+                        <div class="absolute top-4 left-4 glass px-4 py-2 rounded-full text-[10px] font-bold bg-black/40 backdrop-blur-md border border-white/10 uppercase tracking-widest">
+                            ${item.location}
+                        </div>
+                    </div>
+                    
+                    <div class="flex-1">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl font-bold leading-tight hover:text-cyan-400 transition">${item.name}</h3>
+                            <div class="flex items-center gap-1 text-cyan-400">
+                                <i class="fas fa-star text-[10px]"></i>
+                                <span class="font-mono text-sm">${item.rating}</span>
+                            </div>
+                        </div>
+                        
+                        <p class="text-gray-500 text-sm mb-6 font-medium">${item.host}</p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            ${item.tags
+                              .map(
+                                (tag) => `
+                                <span class="text-[9px] px-3 py-1.5 bg-white/5 border border-white/10 rounded-xl text-gray-400 uppercase font-bold tracking-tighter">
+                                    ${tag}
+                                </span>
+                            `,
+                              )
+                              .join("")}
+                        </div>
+
+                        <div class="flex justify-between items-center pt-6 border-t border-white/5">
+                            <div>
+                                <p class="text-[9px] text-gray-500 uppercase font-black tracking-[0.2em] mb-1">Funding</p>
+                                <p class="text-lg font-bold text-cyan-400 font-mono">${item.value}</p>
+                            </div>
+                            <button class="w-12 h-12 rounded-full bg-white text-black hover:bg-cyan-400 hover:scale-110 transition duration-300 shadow-xl">
+                                <i class="fas fa-arrow-right -rotate-45"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `,
+          )
+          .join("");
+      }
+
+      function searchEngine() {
+        const val = document.getElementById("mainSearch").value.toLowerCase();
+        const type = document.getElementById("typeFilter").value;
+        const filtered = scholarships.filter(
+          (s) =>
+            (s.name.toLowerCase().includes(val) ||
+              s.location.toLowerCase().includes(val)) &&
+            (type === "all" || s.tags.some((tag) => tag.includes(type))),
+        );
+        renderCards(filtered);
+      }
+
+      window.onload = () => {
+        renderCards(scholarships);
+        document.getElementById("currentDate").innerText =
+          new Date().toLocaleDateString();
+      };
+    </script>
+    <!-- Calendly badge widget begin -->
+    <link
+      href="https://assets.calendly.com/assets/external/widget.css"
+      rel="stylesheet"
+    />
+    <script
+      src="https://assets.calendly.com/assets/external/widget.js"
+      type="text/javascript"
+      async
+    ></script>
+    <script type="text/javascript">
+      window.onload = function () {
+        Calendly.initBadgeWidget({
+          url: "https://calendly.com/sodmanlai200/new-meeting",
+          text: "Schedule time with me",
+          color: "#0069ff",
+          textColor: "#ffffff",
+          branding: true,
+        });
+      };
+    </script>
+    <!-- Calendly badge widget end -->
+  </body>
+</html>
